@@ -1,0 +1,33 @@
+# Carpetas de compilación
+Debug/
+Release/
+x64/
+x86/
+
+# Archivos temporales de Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+
+# Archivos compilados
+*.obj
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+
+# Archivos temporales
+*.log
+*.tmp
+
+# CMake (si lo usan)
+build/
+CMakeFiles/
+CMakeCache.txt
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
