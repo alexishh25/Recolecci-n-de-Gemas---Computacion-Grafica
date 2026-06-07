@@ -4,6 +4,7 @@
 int main(int argc, char** argv) {
     Game game;
     game.init(argc, argv);
+	int valor=0;
     
     // Iniciar con la escena de menú
     game.changeScene(new MenuScene(&game));
