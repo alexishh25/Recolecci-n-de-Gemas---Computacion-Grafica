@@ -1,16 +1,5 @@
 # 💎 Gem Collector 3D
 
-## Descripción del Proyecto
-
-Gem Collector 3D es una aplicación interactiva desarrollada en C++ utilizando OpenGL y GLUT como parte del curso de Computación Gráfica y Visual.
-
-El proyecto consiste en un entorno tridimensional explorable donde el jugador deberá recorrer un escenario natural para recolectar gemas distribuidas en diferentes zonas del mapa antes de que el tiempo se agote.
-
-Durante la exploración, el usuario interactuará con el entorno mediante controles de teclado, utilizará una cámara de navegación para desplazarse por el escenario y deberá localizar todas las gemas necesarias para completar el objetivo.
-
-Además de su enfoque lúdico, el proyecto busca aplicar de forma práctica los conceptos fundamentales de computación gráfica aprendidos durante el curso.
-
----
 
 # Problemática
 
