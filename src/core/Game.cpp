@@ -130,8 +130,25 @@ void Game::specialUpCallback(int key, int x, int y) {
 
 void Game::idleCallback() {
     if (instance) {
-        // En un juego funcional se actualizaría el timer y se llamaría a update del currentScene.
-        // Por ahora, solo solicitamos el redibujado.
+        static int lastTime = 0;
+        int currentTime = glutGet(GLUT_ELAPSED_TIME);
+        
+        // Inicializar lastTime en la primera ejecución
+        if (lastTime == 0) {
+            lastTime = currentTime;
+        }
+
+        float deltaTime = (currentTime - lastTime) / 1000.0f;
+        lastTime = currentTime;
+
+        // Limitar deltaTime para prevenir saltos gigantes (física inestable)
+        if (deltaTime > 0.1f) deltaTime = 0.1f;
+        if (deltaTime < 0.0f) deltaTime = 0.0f;
+
+        if (instance->currentScene) {
+            instance->currentScene->update(deltaTime);
+        }
+        
         glutPostRedisplay();
     }
 }

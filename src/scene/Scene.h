@@ -1,7 +1,15 @@
 #ifndef SCENE_H
 #define SCENE_H
 
+#include <vector>
+
 class Game;
+class Player;
+class Camera;
+class HUD;
+class Lighting;
+class Gem;
+class GameObject;
 
 class Scene {
 protected:
@@ -21,6 +29,10 @@ public:
 
 // Escena de Menú de Inicio
 class MenuScene : public Scene {
+private:
+    float rotationAngle;
+    float pulseTime;
+
 public:
     MenuScene(Game* g);
     ~MenuScene() override;
@@ -33,6 +45,21 @@ public:
 
 // Escena de Juego Principal
 class PlayScene : public Scene {
+private:
+    Player* player;
+    Camera* camera;
+    HUD* hud;
+    Lighting* lighting;
+    std::vector<Gem*> gems;
+    std::vector<GameObject*> obstacles;
+
+    bool keys[256];
+    bool specialKeys[256];
+
+    int score;
+    int totalGems;
+    float timeLeft;
+
 public:
     PlayScene(Game* g);
     ~PlayScene() override;

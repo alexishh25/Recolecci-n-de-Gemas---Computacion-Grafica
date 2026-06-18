@@ -1,4 +1,5 @@
 #include "Camera.h"
+#include <cmath>
 
 #ifdef __APPLE__
 #include <OpenGL/glu.h>
@@ -15,8 +16,22 @@ Camera::~Camera() {
 }
 
 void Camera::update(float playerX, float playerY, float playerZ, float playerRotY) {
-    // Aquí se calcularía la posición de la cámara (por ejemplo, siguiendo al jugador por detrás)
-    // y se establecería el objetivo (target) hacia la posición del jugador.
+    // Convertir rotación del jugador a radianes
+    float rad = playerRotY * 3.14159265f / 180.0f;
+
+    // Calcular posición de la cámara (detrás del jugador y arriba)
+    // El jugador mira hacia +Z cuando rotY = 0, por lo que la cámara estará en -Z.
+    float distance = 8.0f;  // Distancia horizontal detrás del jugador
+    float height = 3.5f;    // Altura sobre el jugador
+
+    posX = playerX - sin(rad) * distance;
+    posY = playerY + height;
+    posZ = playerZ - cos(rad) * distance;
+
+    // Apuntar la cámara un poco por encima del centro del jugador
+    targetX = playerX;
+    targetY = playerY + 0.8f;
+    targetZ = playerZ;
 }
 
 void Camera::apply() {
